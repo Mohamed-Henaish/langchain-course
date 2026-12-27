@@ -2,8 +2,9 @@ import os
 
 from dotenv import load_dotenv
 from langchain_core.prompts import PromptTemplate
-#from langchain_openai import ChatOpenAI
+from langchain_openai import ChatOpenAI
 from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_groq import ChatGroq
 
 
 
@@ -33,8 +34,9 @@ def main():
         input_variables=["information"],
         template=summary_template,
     )
-    llm = ChatGoogleGenerativeAI(model="gemini-3.8-flash")
+    #llm = ChatGoogleGenerativeAI(model="gemini-3.8-flash")
     #llm = ChatGoogleGenerativeAI(model="gemini-3.8-flash", api_key=os.environ.get("GOOGLE_API_KEY"))
+    llm = ChatGroq(model="openai/gpt-oss-120b")
     chain = summary_prompt_template | llm
     response = chain.invoke({"information": information})
     print(response.text)

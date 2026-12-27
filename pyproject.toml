@@ -7,5 +7,6 @@ requires-python = ">=3.14"
 dependencies = [
     "langchain-core>=1.9.6",
     "langchain-google-genai>=4.6.1",
+    "langchain-groq>=1.2.1",
     "python-dotenv>=1.2.5",
 ]
